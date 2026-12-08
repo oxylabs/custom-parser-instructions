@@ -8,6 +8,20 @@
 <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/💬_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 
+## What is Custom Parser?
+
+Custom Parser is the part of Oxylabs' custom parser web scraping toolset that turns a raw HTML
+response into the JSON fields you actually want. You send a set of **parsing instructions** with your
+scraping job — XPath or CSS selectors, grouped under names you choose — and the API returns a parsed
+object instead of a page of markup, so nothing has to be parsed on your side.
+
+It works on any public page, not only on targets with a dedicated parser. The instructions travel
+with the request, so a change to what you extract is a change to a payload, not a redeploy. This
+repository walks through the instruction format field by field, then builds two complete parsers for
+real eBay pages.
+
+> **Before you start:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. This guide is kept for customers who already use it. If you are new to Oxylabs, start with [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877) and the [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877) instead.
+
 # How to Write Parsing Instructions with Custom Parser?
 [![](https://dcbadge.vercel.app/api/server/eWsVUJrnG5)](https://discord.gg/GbxmdGhZjq)
 
@@ -21,6 +35,12 @@
 - [Parsing example of a real target](#parsing-example-of-a-real-target)
   * [Product listings](#product-listings)
   * [Product page](#product-page)
+- [What is Custom Parser?](#what-is-custom-parser)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
 
 Custom Parser is a free feature of Oxylabs [<u>Scraper APIs</u>](https://oxylabs.io/products/scraper-api?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877), which allows you to write your own parsing instructions for a chosen target when needed. The Custom Parser feature expands your options and flexibility throughout the entire scraping process on any website.
 
@@ -1065,3 +1085,63 @@ aims to provide you with the fundamentals of creating parsing
 instructions, yet they highly depend on your target and the goal you’re
 trying to achieve. Explore our in-depth [<u>documentation</u>](https://developers.oxylabs.io/products/web-scraper-api/features/custom-parser?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877)
 to find more about the functions and parameters of Custom Parser.
+
+## Practical use cases
+
+| Use case | What the instructions do |
+| --- | --- |
+| Price and availability monitoring | Pull title, price, currency and stock state out of a product page into four named fields |
+| Catalogue building | Walk a listing page and return one object per item, with `_fns` applied to clean each value |
+| Competitor research | Extract specification tables as categorized results, so attribute names and values stay paired |
+| Content and SEO audits | Collect headings, canonical URLs and meta descriptions across a set of pages |
+| Feeding a model or a database | Return typed JSON that loads straight into a dataframe, with no HTML parsing step in between |
+| Keeping parsers alive | Turn on self-healing presets so a selector that breaks is repaired automatically rather than silently returning nothing |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### What is the difference between a dedicated parser and Custom Parser?
+
+A dedicated parser is maintained by Oxylabs for a supported target and needs no instructions from
+you. Custom Parser is for everything else: you describe the fields yourself, so it works on any
+public page.
+
+### Do I write instructions in XPath or CSS?
+
+Either. `xpath` and `css` selector functions can be mixed in the same instruction set, and this
+repository shows the same field extracted both ways.
+
+### What happens when a selector stops matching?
+
+The field comes back empty. Self-healing parser presets, covered above, detect that and repair the
+selector automatically; the Monitoring Success Rate section shows how to watch for it.
+
+### Can one instruction set return more than one field?
+
+Yes. Separated results return each field as its own list; categorized results keep related values
+grouped per item. Both formats are built step by step above.
+
+### Where do I test instructions before using them in production?
+
+In the Playground, or by sending a single realtime request and inspecting the response — both are
+faster than running a full job while you are still iterating on a selector.
+
+## Learn more
+
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877) — the current product and its parsing options
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
