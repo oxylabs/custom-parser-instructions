@@ -22,7 +22,7 @@ real eBay pages.
 
 > **Before you start:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. This guide is kept for customers who already use it. If you are new to Oxylabs, start with [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877) and the [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877) instead.
 
-# How to Write Parsing Instructions with Custom Parser?
+## How to Write Parsing Instructions with Custom Parser?
 [![](https://dcbadge.vercel.app/api/server/eWsVUJrnG5)](https://discord.gg/GbxmdGhZjq)
 
 - [The structure of parsing instructions](#the-structure-of-parsing-instructions)
@@ -42,7 +42,7 @@ real eBay pages.
 - [Learn more](#learn-more)
 - [Contacts](#contacts)
 
-Custom Parser is a free feature of Oxylabs [<u>Scraper APIs</u>](https://oxylabs.io/products/scraper-api?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877), which allows you to write your own parsing instructions for a chosen target when needed. The Custom Parser feature expands your options and flexibility throughout the entire scraping process on any website.
+Custom Parser is a free feature of Oxylabs [<u>Scraper APIs</u>](https://oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877), which allows you to write your own parsing instructions for a chosen target when needed. The Custom Parser feature expands your options and flexibility throughout the entire scraping process on any website.
 
 With it, you can:
 
@@ -61,7 +61,7 @@ This guide will teach you the fundamentals of writing custom parsing instruction
 
 ## Self-healing parser presets
 
-Oxylabs' [Web Scraper API](https://oxylabs.io/products/scraper-api/web?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877) now supports self-healing functionality in Parser Presets. This feature significantly improves scraping resilience by automatically adjusting parsing logic when target website structures change slightly.
+Oxylabs' [Web Scraper API](https://oxylabs.io/products/web-api/scrape?utm_source=github&utm_medium=referral&utm_content=custom-parser-instructions&groupid=877) now supports self-healing functionality in Parser Presets. This feature significantly improves scraping resilience by automatically adjusting parsing logic when target website structures change slightly.
 
 ### What are self-healing parser presets?
 
